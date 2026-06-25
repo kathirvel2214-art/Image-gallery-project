@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Glassmorphism Image Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-all">
+
+    <header class="glass-header">
+        <h1>My Photography Gallery</h1>
+        <div class="filter-buttons">
+            <button class="active" onclick="filterGallery('all')">All</button>
+            <button onclick="filterGallery('forest')">Forest</button>
+            <button onclick="filterGallery('desert')">Desert</button>
+            <button onclick="filterGallery('sea')">Sea</button>
+            <button onclick="filterGallery('ice')">Ice Mountain</button>
+            <button onclick="filterGallery('city')">City</button>
+        </div>
+    </header>
+
+    <main class="gallery-container">
+        
+        <div class="category-section" data-category="forest">
+            <h2 class="category-title">Forest</h2>
+            <hr class="category-divider">
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="folder1/imgf1.jpg" alt="Forest 1"><p>Amazon Rainforest(South America)</p></div>
+                <div class="gallery-item"><img src="folder1/download (24).jpg" alt="Forest 2"><p>Black Forest (Germany)</p></div>
+                <div class="gallery-item"><img src="folder1/1.jpg" alt="Forest 3"><p>Sundarbans Forest (India & Bangladesh)</p></div>
+                <div class="gallery-item"><img src="folder1/7 animals.jpg" alt="Forest 4"><p>Daintree Rainforest (Australia)</p></div>
+                <div class="gallery-item"><img src="folder1/A cinematic aerial view of Kakum National Park's lush tropical rainforest canopy in southern Ghana,.jpg" alt="Forest 5"><p>Congo Rainforest (Central Africa)</p></div>
+            </div>
+        </div>
+
+        <div class="category-section" data-category="desert">
+            <h2 class="category-title">Desert</h2>
+            <hr class="category-divider">
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="folder2/download (24).jpg" alt="Desert 1"><p>Arabian Desert – Middle East</p></div>
+                <div class="gallery-item"><img src="folder2/download (25).jpg" alt="Desert 2"><p>Kalahari Desert – Southern Africa</p></div>
+                <div class="gallery-item"><img src="folder2/Explore the Globe’s Most Famous Places.jpg" alt="Desert 3"><p>Sahara Desert – Africa</p></div>
+                <div class="gallery-item"><img src="folder2/Sahara Desert – Adventure in the Golden Dunes.jpg" alt="Desert 4"><p>Thar Desert – India & Pakistan</p></div>
+                <div class="gallery-item"><img src="folder2/Sahara.jpg" alt="Desert 5"><p>Gobi Desert – Mongolia & China</p></div>
+            </div>
+        </div>
+
+        <div class="category-section" data-category="sea">
+            <h2 class="category-title">Sea</h2>
+            <hr class="category-divider">
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="folder3/download (26).jpg" alt="Sea 1"><p>Arabian Sea</p></div>
+                <div class="gallery-item"><img src="folder3/download (24).jpg" alt="Sea 2"><p>Blue Sea Water</p></div>
+                <div class="gallery-item"><img src="folder3/download (25).jpg" alt="Sea 3"><p>Rocky Coastline</p></div>
+                <div class="gallery-item"><img src="folder3/Mediterranean Coast, Greece.jpg" alt="Sea 4"><p>Mediterranean Sea</p></div>
+                <div class="gallery-item"><img src="folder3/Raja Ampat,Papua.jpg" alt="Sea 5"><p>South China Sea</p></div>
+            </div>
+        </div>
+
+        <div class="category-section" data-category="ice">
+            <h2 class="category-title">Ice Mountain</h2>
+            <hr class="category-divider">
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="folder4/Aconcagua_ Divine Glow - Aconcagua_ Jewel Landscape - Trending in 2026!.jpg" alt="Ice 1"><p>Mount Vinson</p></div>
+                <div class="gallery-item"><img src="folder4/download (24).jpg" alt="Ice 2"><p>Denali</p></div>
+                <div class="gallery-item"><img src="folder4/download (25).jpg" alt="Ice 3"><p>Mount Elbrus</p></div>
+                <div class="gallery-item"><img src="folder4/Everest.jpg" alt="Ice 4"><p>Mount Logan</p></div>
+                <div class="gallery-item"><img src="folder4/Hubbard and Logan Glacier_ Shot from 36000 feet over Mount Logan in Alaska_.jpg" alt="Ice 5"><p>Ice Caves</p></div>
+            </div>
+        </div>
+
+        <div class="category-section" data-category="city">
+            <h2 class="category-title">City</h2>
+            <hr class="category-divider">
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="folder5/A Perfect Weekend in New York City – Must-See Destinations for Your Trip.jpg" alt="City 1"><p>New York City</p></div>
+                <div class="gallery-item"><img src="folder5/Qué ver en Londres.jpg" alt="City 2"><p>London</p></div>
+                <div class="gallery-item"><img src="folder5/10 Extraordinary Must-See Destinations in Tokyo.jpg" alt="City 3"><p>Tokyo</p></div>
+                <div class="gallery-item"><img src="folder5/6 Free Beautiful Aesthetic Places Wallpapers That Will Instantly Upgrade Your Phone ✨.jpg" alt="City 4"><p>Paris</p></div>
+                <div class="gallery-item"><img src="folder5/Chennai Railways.jpg" alt="City 5"><p>Chennai</p></div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="lightbox" class="lightbox">
+        <span class="close-btn" onclick="closeLightbox()">&times;</span>
+        <button class="nav-btn prev-btn" onclick="changeImage(-1)">&#10094;</button>
+        <div class="lightbox-content glass-panel">
+            <img id="lightbox-img" src="" alt="Enlarged view">
+            <p id="lightbox-caption"></p>
+        </div>
+        <button class="nav-btn next-btn" onclick="changeImage(1)">&#10095;</button>
+    </div>
+
+    <script>
+        const sections = document.querySelectorAll('.category-section');
+        let visibleItems = [];
+        let currentIndex = 0;
+
+        // Populate visible items initially
+        updateVisibleItems();
+
+        // 1. FILTER & THEME LOGIC
+        function filterGallery(category) {
+            // Update Theme
+            document.body.className = 'theme-' + category;
+
+            // Update active button styling
+            const buttons = document.querySelectorAll('.filter-buttons button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Show/Hide Entire Sections (Titles, HRs, and Images)
+            sections.forEach(section => {
+                if (category === 'all' || section.getAttribute('data-category') === category) {
+                    section.style.display = 'block';
+                    setTimeout(() => section.style.opacity = '1', 50);
+                } else {
+                    section.style.opacity = '0';
+                    setTimeout(() => section.style.display = 'none', 400);
+                }
+            });
+
+            // Update the lightbox array after filtering
+            setTimeout(updateVisibleItems, 450);
+        }
+
+        // 2. LIGHTBOX LOGIC
+        function updateVisibleItems() {
+            visibleItems = [];
+            sections.forEach(section => {
+                if (section.style.display !== 'none') {
+                    const items = section.querySelectorAll('.gallery-item');
+                    items.forEach(item => visibleItems.push(item));
+                }
+            });
+            
+            // Re-attach click listeners to the newly filtered visible items
+            visibleItems.forEach((item, index) => {
+                item.onclick = function() {
+                    currentIndex = index;
+                    updateLightboxContent();
+                    document.getElementById('lightbox').style.display = 'flex';
+                };
+            });
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        // 3. NEXT/PREV NAVIGATION
+        function changeImage(direction) {
+            currentIndex += direction;
+            if (currentIndex >= visibleItems.length) currentIndex = 0;
+            if (currentIndex < 0) currentIndex = visibleItems.length - 1;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const currentElement = visibleItems[currentIndex];
+            const imgElement = currentElement.querySelector('img');
+            const textElement = currentElement.querySelector('p');
+            
+            document.getElementById('lightbox-img').src = imgElement.src;
+            document.getElementById('lightbox-caption').innerText = textElement.innerText;
+        }
+    </script>
+</body>
+</html>
